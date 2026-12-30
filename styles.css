@@ -131,3 +131,12 @@ main { padding: 2rem 0 1rem; }
   .cd-check { grid-template-columns: 1fr; gap: 0.2rem; }
   .cd-search-row { flex-direction: column; }
 }
+
+.cd-checkform { margin: 1.2rem 0 0.2rem; padding: 0.9rem 1rem; border: 1px dashed var(--cd-line); border-radius: 8px; }
+.cd-checkform-title { margin: 0 0 0.6rem; font-weight: 600; font-size: 0.9rem; }
+.cd-checkform-row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+.cd-checkform-row label { flex: 0 0 10rem; font-size: 0.85rem; color: var(--cd-ink-soft); }
+.cd-checkform-row input { flex: 1 1 auto; padding: 0.5rem 0.65rem; border: 1px solid var(--cd-line); border-radius: 7px; font: inherit; }
+.cd-checkform button { margin-top: 0.3rem; padding: 0.5rem 1rem; border: 1px solid var(--cd-accent); background: var(--cd-accent); color: #fff; border-radius: 7px; font: inherit; font-weight: 600; cursor: pointer; }
+.cd-pass { color: var(--cd-pass); font-weight: 600; }
+.cd-fail { color: var(--cd-fail); font-weight: 600; }
