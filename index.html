@@ -44,6 +44,19 @@
   <section class="cd-panel" aria-labelledby="cd-checks">
     <h2 id="cd-checks">The check ledger</h2>
     <p class="cd-hint">Every quote the assistant uses is checked against the rule it cites. A quote that is not in the published text is marked <strong>not found</strong> here, and the assistant has to drop the claim.</p>
+    <form id="cd-check" class="cd-checkform">
+      <p class="cd-checkform-title">Check a sentence yourself, with no model and no key.</p>
+      <div class="cd-checkform-row">
+        <label for="cd-check-doc">Rule id</label>
+        <input id="cd-check-doc" name="doc" type="text" inputmode="text" placeholder="2026-26549" required>
+      </div>
+      <div class="cd-checkform-row">
+        <label for="cd-check-quote">Sentence to check</label>
+        <input id="cd-check-quote" name="quote" type="text" placeholder="paste a sentence, or one you think the rule says" required>
+      </div>
+      <button type="submit">Check it</button>
+      <p class="cd-hint" id="cd-check-verdict" role="status"></p>
+    </form>
     <p class="cd-ledger-counts" id="cd-ledger-counts" role="status">No quotes checked yet.</p>
     <ul class="cd-ledger" id="cd-ledger"></ul>
   </section>
