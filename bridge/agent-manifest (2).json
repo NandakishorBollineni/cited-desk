@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "cited_desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
