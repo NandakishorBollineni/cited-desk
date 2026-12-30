@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cited Desk: answers about US federal rules, with every quote checked</title>
+<meta name="description" content="Ask a question about recent US federal rules. The assistant answers only from rules published on this site, and a plain string match checks every quote before you see the answer.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="js/cited-desk.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="cd-header">
+  <div class="cd-wrap">
+    <p class="cd-kicker">An open agentic website</p>
+    <h1>Cited Desk</h1>
+    <p class="cd-lede">Ask about a recent US federal rule. The assistant answers only from the rules published on this page, and every quote in the answer is checked against the published text by a string match, not by a model. What fails the check never reaches you.</p>
+    <p class="cd-status" id="cd-corpus-status">Loading the rule index...</p>
+  </div>
+</header>
+
+<main class="cd-wrap">
+  <section class="cd-panel" aria-labelledby="cd-ask">
+    <h2 id="cd-ask">Search the published rules</h2>
+    <form id="cd-search" class="cd-search" role="search">
+      <label for="cd-query">What do you need to know?</label>
+      <div class="cd-search-row">
+        <input id="cd-query" name="q" type="search" autocomplete="off" placeholder="for example: food labeling compliance date" aria-describedby="cd-search-hint">
+        <button type="submit">Search</button>
+      </div>
+      <p class="cd-hint" id="cd-search-hint">Searches the titles, agencies and abstracts of the rules below. Nothing leaves this page.</p>
+    </form>
+    <p class="cd-results-summary" id="cd-results-summary" role="status"></p>
+    <ul class="cd-results" id="cd-results"></ul>
+  </section>
+
+  <section class="cd-panel" aria-labelledby="cd-read">
+    <h2 id="cd-read">Read a rule</h2>
+    <div id="cd-selected" class="cd-selected">Choose a rule above to read it here.</div>
+  </section>
+
+  <section class="cd-panel" aria-labelledby="cd-checks">
+    <h2 id="cd-checks">The check ledger</h2>
+    <p class="cd-hint">Every quote the assistant uses is checked against the rule it cites. A quote that is not in the published text is marked <strong>not found</strong> here, and the assistant has to drop the claim.</p>
+    <p class="cd-ledger-counts" id="cd-ledger-counts" role="status">No quotes checked yet.</p>
+    <ul class="cd-ledger" id="cd-ledger"></ul>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Cited Desk</h2>
+    <p>The assistant searches the published rules, reads the one that matters, answers from that text only, and shows you the check for every quote it uses.</p>
+    <p class="assistant-note">Your messages and the rule text it reads go to the LLM provider you choose in the settings below. The quote checks run here, in your browser. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still search and read the rules directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section class="cd-panel cd-about" aria-labelledby="cd-about">
+    <h2 id="cd-about">What this is, and what it is not</h2>
+    <ul>
+      <li><strong>What it is.</strong> A desk over a published corpus of recent US federal final rules, taken from the Federal Register's own API. It searches, it reads, and it checks quotes by exact string match.</li>
+      <li><strong>What the check proves.</strong> That the quoted words are in the published text of the rule cited. It does not prove the rule applies to you, that the answer is complete, or that the assistant read the right rule.</li>
+      <li><strong>What it is not.</strong> Not legal advice, not a compliance service, and not a complete copy of the Federal Register. If a rule you need is not in the corpus, the assistant is told to say so rather than answer from memory.</li>
+      <li><strong>Public domain.</strong> The documents are US federal government works, not subject to copyright in the United States under 17 U.S.C. 105. Each rule links to its page on federalregister.gov.</li>
+      <li><strong>Open source.</strong> The site, the runtime and the network definition are open. Other agentic websites can call this network at <code>cited_desk</code> and use the same checks.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="cd-footer">
+  <div class="cd-wrap">
+    <p>Cited Desk is an open agentic website built to the Worldwide Agentic Web MVP Profile 0.3. The browser runtime is Cognizant AI Lab's nsdeploy runtime, Apache-2.0, used unchanged.</p>
+  </div>
+</footer>
+</body>
+</html>
