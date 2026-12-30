@@ -36,7 +36,7 @@ export class CitedDesk {
 
   /** Load the published corpus: every rule's metadata and its full text, in one file. */
   async load() {
-    const response = await fetch(`${CORPUS_DIR}corpus.json`, { cache: "force-cache" });
+    const response = await fetch(`${CORPUS_DIR}data.json`, { cache: "force-cache" });
     if (!response.ok) {
       throw new Error(`Could not load the rule corpus (HTTP ${response.status}).`);
     }
@@ -324,6 +324,23 @@ App.page = new CitedDesk();
 
 /** Boot the page. It works with or without the assistant. */
 export async function start() {
+  const check = document.querySelector("#cd-check");
+  if (check) {
+    check.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const doc = document.querySelector("#cd-check-doc").value.trim();
+      const quote = document.querySelector("#cd-check-quote").value.trim();
+      const verdict = document.querySelector("#cd-check-verdict");
+      try {
+        const result = await App.page.checkQuote(doc, quote);
+        verdict.textContent = result.ok === false ? result.reason : result.verdict;
+        verdict.className = result.found ? "cd-hint cd-pass" : "cd-hint cd-fail";
+      } catch (error) {
+        verdict.textContent = `Could not check that: ${error.message}`;
+        verdict.className = "cd-hint cd-fail";
+      }
+    });
+  }
   const form = document.querySelector("#cd-search");
   if (form) {
     form.addEventListener("submit", (event) => {
